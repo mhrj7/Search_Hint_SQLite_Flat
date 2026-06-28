@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India City Search Engine - Quantum</title>
+    <link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.5/build/spline-viewer.js"></script>
+  </head>
+  <body>
+    <!-- Fullscreen Spline Background -->
+    <div class="spline-background">
+      <iframe src="https://my.spline.design/orb-NsHQTcJGJYG6fiCSEwupu9ub/" frameborder="0" width="100%" height="100%"></iframe>
+    </div>
+
+    <div id="app">
+      <div class="search-container">
+        <h1 class="main-headline">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Search Any City
+        </h1>
+        <div class="search-box">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <!-- Ghost inline hint (sits behind input) -->
+          <div id="searchHint" class="search-hint" aria-hidden="true"></div>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder=""
+            autocomplete="off"
+          />
+          <span id="measure-span" class="measure-span"></span>
+          <div id="fake-caret" class="fake-caret"></div>
+          <div class="loader" id="loader"></div>
+          <!-- Hidden file input for CSV/JSON -->
+          <input type="file" id="csvFileInput" accept=".csv,.json" style="display:none;" />
+          <!-- Upload Button -->
+          <button class="upload-btn" id="uploadBtn" title="Upload CSV or JSON for search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </button>
+          <!-- Sync Button -->
+          <button class="sync-btn" id="syncBtn" title="Sync cache from Neo4j">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.92-10.27l-3.42 4.14"/>
+            </svg>
+          </button>
+        </div>
+        <!-- CSV status badge -->
+        <div id="csvStatus" class="csv-status hidden"></div>
+
+        <div class="dropdown-wrapper">
+          <ul id="suggestionsList" class="suggestions-list hidden">
+            <!-- Items injected by JS -->
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <script src="./main.js" defer></script>
+  </body>
+</html>

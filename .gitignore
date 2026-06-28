@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.db
+*.db-shm
+*.db-wal
+*.db.bak
+*.db-shm.bak
+*.db-wal.bak
+*.log
+.DS_Store
+*.zip
+pid.txt
